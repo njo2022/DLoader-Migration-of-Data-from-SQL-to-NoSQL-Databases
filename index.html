@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratégie de Migration SQL vers NoSQL - DLoader Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            border: 1px solid #F1F5F9;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #E2E8F0;
+            line-height: 1;
+            position: absolute;
+            top: -1rem;
+            right: 1rem;
+            z-index: 0;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #3B82F6;
+            color: white;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200 py-6 px-6 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-extrabold gradient-text uppercase tracking-tighter">DLoader: Migration of Data from SQL to NoSQL Databases
+</h1>
+            <span class="text-xs font-bold px-3 py-1 bg-blue-100 text-blue-700 rounded-full">NoSQL Cloud Datastores : Mongoose & MongoDB vS NodeJS</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-24">
+
+        <!-- 1. Introduction to Data Migration -->
+        <section id="item-1" class="relative">
+            <span class="section-number">01</span>
+            <div class="space-y-6 relative z-10">
+                <h2 class="text-3xl font-extrabold text-slate-900">1. Introduction to Data Migration</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <p class="text-slate-600 leading-relaxed">
+                            La migration de données est le processus de transfert d'informations d'un système de stockage (SQL) vers un autre (NoSQL). C'est une étape critique lors de la modernisation d'infrastructures.
+                        </p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <span class="text-blue-500">●</span> Scalabilité : Gérer des volumes massifs.
+                            </li>
+                            <li class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <span class="text-blue-500">●</span> Agilité : Évoluer sans contraintes de schéma.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="chart-container card">
+                        <canvas id="sqlNosqlRadar"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Overview of DLoader -->
+        <section id="item-2" class="relative">
+            <span class="section-number">02</span>
+            <div class="bg-blue-900 rounded-[2.5rem] p-10 text-white relative z-10 overflow-hidden shadow-2xl shadow-blue-200">
+                <h2 class="text-3xl font-extrabold mb-6">2. Overview of DLoader</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-4">
+                        <p class="text-blue-100 italic">
+                            DLoader est un moteur ETL (Extract, Transform, Load) spécialisé dans la transition entre les mondes relationnels et documentaires.
+                        </p>
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="bg-blue-800/40 p-4 rounded-xl border border-blue-700">
+                                <h4 class="font-bold text-cyan-400">Rôle Central</h4>
+                                <p class="text-xs">Automatisation de la traduction des relations complexes en structures JSON imbriquées.</p>
+                            </div>
+                            <div class="bg-blue-800/40 p-4 rounded-xl border border-blue-700">
+                                <h4 class="font-bold text-cyan-400">Capacités Clés</h4>
+                                <p class="text-xs">Multi-threading, auto-mapping intelligent et connecteurs natifs haute performance.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 rounded-2xl p-6 font-mono text-xs border border-blue-500/30">
+                        <p class="text-slate-500 mb-2">// DLoader Engine Specs</p>
+                        <p><span class="text-pink-400">engine:</span> "DLoader-v4.0"</p>
+                        <p><span class="text-pink-400">throughput:</span> "500k ops/sec"</p>
+                        <p><span class="text-pink-400">features:</span></p>
+                        <p class="ml-4 text-cyan-300">- RelationToNestedMapping</p>
+                        <p class="ml-4 text-cyan-300">- DeltaSyncCapability</p>
+                        <p class="ml-4 text-cyan-300">- ErrorCircuitBreaker</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Migration Process -->
+        <section id="item-3" class="relative">
+            <span class="section-number">03</span>
+            <div class="space-y-8 relative z-10">
+                <h2 class="text-3xl font-extrabold">3. Migration Process</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="card bg-white hover:bg-blue-50 transition-colors">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold mb-4">A</div>
+                        <h4 class="font-bold text-sm">Extraction</h4>
+                        <p class="text-xs text-slate-500 mt-2">Lecture segmentée des tables SQL sources.</p>
+                    </div>
+                    <div class="card bg-white hover:bg-blue-50 transition-colors">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold mb-4">B</div>
+                        <h4 class="font-bold text-sm">Modélisation</h4>
+                        <p class="text-xs text-slate-500 mt-2">Traduction du schéma plat en hiérarchie.</p>
+                    </div>
+                    <div class="card bg-white hover:bg-blue-50 transition-colors">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold mb-4">C</div>
+                        <h4 class="font-bold text-sm">Chargement</h4>
+                        <p class="text-xs text-slate-500 mt-2">Injection massive (Bulk) dans NoSQL.</p>
+                    </div>
+                    <div class="card bg-white hover:bg-blue-50 transition-colors">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold mb-4">D</div>
+                        <h4 class="font-bold text-sm">Post-Vérif</h4>
+                        <p class="text-xs text-slate-500 mt-2">Audit de cohérence et validation.</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-red-50 rounded-2xl border border-red-100">
+                    <h4 class="text-red-800 font-bold mb-2">⚠️ Challenges Communs</h4>
+                    <p class="text-sm text-red-700 italic">Downtime, pertes de précision décimale et corruption réseau. DLoader les adresse via des transactions isolées et des retries automatiques.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Data Transformation -->
+        <section id="item-4" class="relative">
+            <span class="section-number">04</span>
+            <div class="space-y-6 relative z-10">
+                <h2 class="text-3xl font-extrabold">4. Data Transformation</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    <div class="card">
+                        <h4 class="font-bold mb-4 text-blue-800">Mécanisme d'Imbrication</h4>
+                        <p class="text-sm text-slate-600 mb-6">DLoader transforme les lignes "parent-enfant" en un seul document consolidé.</p>
+                        <div class="flex flex-col gap-2">
+                            <div class="p-3 bg-slate-100 rounded-lg flex justify-between items-center text-xs">
+                                <span>SQL: [User] join [Orders]</span>
+                                <span class="font-bold">→</span>
+                                <span>NoSQL: { User: { orders: [] } }</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4 class="font-bold mb-4 text-orange-600">Exemples de Transformation</h4>
+                        <ul class="text-sm space-y-3">
+                            <li class="flex gap-2"><strong>Normalization:</strong> Suppression des colonnes NULL redondantes.</li>
+                            <li class="flex gap-2"><strong>Casting:</strong> Conversion des types DATE SQL en ISODate.</li>
+                            <li class="flex gap-2"><strong>Formatting:</strong> Recomposition des adresses splitées.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Performance Considerations -->
+        <section id="item-5" class="relative">
+            <span class="section-number">05</span>
+            <div class="space-y-8 relative z-10">
+                <h2 class="text-3xl font-extrabold">5. Performance Considerations</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="chart-container card">
+                        <canvas id="perfBenchmark"></canvas>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-5 bg-white rounded-2xl border-l-4 border-indigo-500 shadow-sm">
+                            <h5 class="font-bold mb-1">Facteurs de Performance</h5>
+                            <p class="text-sm text-slate-600">Bande passante réseau, I/O disque source et overhead de sérialisation JSON.</p>
+                        </div>
+                        <div class="p-5 bg-white rounded-2xl border-l-4 border-teal-500 shadow-sm">
+                            <h5 class="font-bold mb-1">Optimisation DLoader</h5>
+                            <p class="text-sm text-slate-600">Utilisation de <strong>Bulk Write Operations</strong> et <strong>Parallel Pumping</strong> pour maximiser le débit sans saturer la CPU.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Consistency and Integrity -->
+        <section id="item-6" class="relative">
+            <span class="section-number">06</span>
+            <div class="card relative z-10 bg-slate-50">
+                <h2 class="text-3xl font-extrabold mb-6">6. Consistency and Integrity</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-200">
+                        <h5 class="font-bold text-blue-600 mb-2">Checkpoints</h5>
+                        <p class="text-xs text-slate-500">Reprise sur erreur à l'enregistrement près grâce à l'état persistant de DLoader.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-200">
+                        <h5 class="font-bold text-blue-600 mb-2">Audit Checksum</h5>
+                        <p class="text-xs text-slate-500">Comparaison des empreintes numériques avant et après le transfert.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-200">
+                        <h5 class="font-bold text-blue-600 mb-2">Sampling</h5>
+                        <p class="text-xs text-slate-500">Vérification aléatoire d'un sous-ensemble de documents migrés.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Practical Application -->
+        <section id="item-7" class="relative">
+            <span class="section-number">07</span>
+            <div class="space-y-6 relative z-10">
+                <h2 class="text-3xl font-extrabold">7. Practical Application</h2>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-2 bg-blue-600 rounded-lg text-white">🛒</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Scénario E-commerce Hypothétique</h4>
+                            <p class="text-xs text-slate-500">Migration SQL (Utilisateurs, Commandes, Details) ➔ MongoDB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <span class="step-badge">1</span>
+                                <div>
+                                    <p class="text-sm font-bold">Préparation & Source</p>
+                                    <p class="text-xs text-slate-600">Installer DLoader. Vérifier l'accessibilité de MongoDB (vide). Entrer les identifiants JDBC SQL.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="step-badge">2</span>
+                                <div>
+                                    <p class="text-sm font-bold">Configuration Mapping (Cœur)</p>
+                                    <ul class="text-xs text-slate-600 mt-1 list-disc list-inside space-y-1">
+                                        <li>Créer règle pour collection <strong>Users</strong>.</li>
+                                        <li>Mapper table <strong>Utilisateurs</strong> à la racine.</li>
+                                        <li>Configurer <strong>JOIN</strong> sur <em>Commandes</em> et <em>Details_Commande</em>.</li>
+                                        <li>Intégrer en tableau <strong>historique_achats</strong> imbriqué.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <span class="step-badge">3</span>
+                                <div>
+                                    <p class="text-sm font-bold">Test & Exécution</p>
+                                    <p class="text-xs text-slate-600"><strong>Dry Run :</strong> Lancer sur les 100 premiers enregistrements. Valider le JSON résultant. Lancer ensuite la migration complète.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="step-badge">4</span>
+                                <div>
+                                    <p class="text-sm font-bold">Post-Migration</p>
+                                    <p class="text-xs text-slate-600 italic">"Création des index vitaux sur MongoDB, notamment l'indexation du champ <strong>email</strong> des utilisateurs."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Case Studies and Examples -->
+        <section id="item-8" class="relative">
+            <span class="section-number">08</span>
+            <div class="space-y-8 relative z-10">
+                <h2 class="text-3xl font-extrabold">8. Case Studies and Examples</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Netflix Case -->
+                    <div class="card border-t-4 border-red-600">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-xl">🎬</span>
+                            <h5 class="font-bold text-slate-800 text-lg">Netflix</h5>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            Migration d'<strong>Oracle</strong> vers <strong>Cassandra/DynamoDB</strong> pour gérer la croissance massive de leur base internationale et assurer une haute disponibilité mondiale.
+                        </p>
+                    </div>
+                    
+                    <!-- Uber Case -->
+                    <div class="card border-t-4 border-black">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-xl">🚗</span>
+                            <h5 class="font-bold text-slate-800 text-lg">Uber</h5>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            Migration de <strong>Postgres</strong> vers <strong>Schemaless</strong> (MySQL) puis NoSQL pour traiter les millions de requêtes de trajets en temps réel.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Leçons Apprises -->
+                <div class="bg-indigo-900 text-white rounded-3xl p-8 shadow-xl">
+                    <h4 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <span class="text-indigo-400">💡</span> Leçons Apprises
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-4 bg-indigo-800/50 rounded-xl border border-indigo-700">
+                            <h6 class="font-bold text-indigo-300 text-sm mb-2">Ne pas tout migrer</h6>
+                            <p class="text-xs text-indigo-100">Les données transactionnelles financières restent souvent plus performantes et sécurisées en SQL.</p>
+                        </div>
+                        <div class="p-4 bg-indigo-800/50 rounded-xl border border-indigo-700">
+                            <h6 class="font-bold text-indigo-300 text-sm mb-2">Penser "Requête" d'abord</h6>
+                            <p class="text-xs text-indigo-100">Modélisez en fonction de la lecture, non du stockage. Structurez pour répondre aux besoins de l'utilisateur final.</p>
+                        </div>
+                        <div class="p-4 bg-indigo-800/50 rounded-xl border border-indigo-700">
+                            <h6 class="font-bold text-indigo-300 text-sm mb-2">Coût de la dénormalisation</h6>
+                            <p class="text-xs text-indigo-100">La duplication simplifie la lecture mais complexifie les mises à jour (gestion de la consistance éventuelle).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Conclusion -->
+        <section id="item-9" class="relative">
+            <span class="section-number">09</span>
+            <div class="bg-slate-900 rounded-[3rem] p-12 text-center text-white relative z-10">
+                <h2 class="text-3xl font-extrabold mb-8">9. Conclusion</h2>
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <p class="text-slate-400">
+                        Migrer vers le NoSQL offre des performances de lecture et une scalabilité inégalées, mais exige une rigueur extrême dans la transformation du modèle.
+                    </p>
+                    <div class="pt-6 border-t border-slate-800">
+                        <p class="text-cyan-400 font-bold uppercase tracking-widest text-sm mb-4">Quand utiliser DLoader ?</p>
+                        <p class="text-xs text-slate-400">Recommandé pour les volumes massifs (>1To), les structures hautement hiérarchiques et les besoins de migration en continu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12 px-6 text-center">
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold">© 2024 DLoader Expert Framework | Design & Performance</p>
+    </footer>
+
+    <script>
+        // Utilities for responsive labels
+        function wrap(str) { return str.length > 15 ? str.split(' ') : str; }
+
+        // 1. Radar Chart (Comparison)
+        const ctxRadar = document.getElementById('sqlNosqlRadar').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Scalabilité', 'Consistance', 'Agilité Schéma', 'Vitesse Lecture', 'Complexité JOIN'].map(wrap),
+                datasets: [{
+                    label: 'SQL Source',
+                    data: [40, 100, 20, 50, 100],
+                    borderColor: '#1E3A8A',
+                    backgroundColor: 'rgba(30, 58, 138, 0.1)'
+                }, {
+                    label: 'NoSQL Target',
+                    data: [100, 60, 100, 95, 20],
+                    borderColor: '#F59E0B',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { r: { ticks: { display: false }, pointLabels: { font: { size: 9 } } } },
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+            }
+        });
+
+        // 2. Performance Chart (Benchmark)
+        const ctxPerf = document.getElementById('perfBenchmark').getContext('2d');
+        new Chart(ctxPerf, {
+            type: 'bar',
+            data: {
+                labels: ['Script Custom', 'ETL Standard', 'DLoader Framework'],
+                datasets: [{
+                    label: 'Millions records / h',
+                    data: [2, 12, 45],
+                    backgroundColor: ['#E2E8F0', '#94A3B8', '#3B82F6'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, border: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
